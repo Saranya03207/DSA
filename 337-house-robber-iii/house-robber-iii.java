@@ -14,19 +14,22 @@
  * }
  */
 class Solution {
-    public int rob(TreeNode root){
-        int ans[]=solve(root);
-        return Math.max(ans[0],ans[1]);
-    }
-    private int[] solve(TreeNode root) {
-        if(root==null){
+    public int[] solve(TreeNode root){
+         if(root==null){
             return new int[]{0,0};
         }
-        
+
         int[] left=solve(root.left);
         int[] right=solve(root.right);
-        int pick=root.val+left[1]+right[1];
-        int npick=Math.max(left[0],left[1])+Math.max(right[0],right[1]);
-        return new int[]{pick,npick};
+
+        int inc=root.val+left[1]+right[1];
+        int exc=Math.max(left[0],left[1])+Math.max(right[0],right[1]);
+
+        return new int[]{inc,exc};
+    }
+    public int rob(TreeNode root) {
+        int[] res=solve(root);
+        return Math.max(res[0],res[1]);
+       
     }
 }

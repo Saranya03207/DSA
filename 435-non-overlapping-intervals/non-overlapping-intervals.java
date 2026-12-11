@@ -1,21 +1,14 @@
 class Solution {
     public int eraseOverlapIntervals(int[][] intervals) {
         int cnt=0;
-        PriorityQueue<int[]> pq=new PriorityQueue<>((a,b)->Integer.compare(a[1],b[1]));
-        
-        for(int[] inter:intervals){
-            pq.offer(inter);
-        }
-        int prev=pq.poll()[1];
-        for(int i=0;i<intervals.length-1;i++){
-            int[] cur=pq.poll();
-            int s=cur[0];
-            int e=cur[1];
-
-            if(s<prev){
+       Arrays.sort(intervals,(a,b)->Integer.compare(a[1],b[1]));
+    
+        int prev=intervals[0][1];
+        for(int i=1;i<intervals.length;i++){
+            if(intervals[i][0]<prev){
                 cnt++;
             }else{
-                prev=e;
+                prev=intervals[i][1];
             }
         }
         return cnt;

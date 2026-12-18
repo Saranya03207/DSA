@@ -4,12 +4,12 @@ class Solution {
         int large = nums[nums.length-1];
         int small = nums[0];  
         ArrayList<Integer> l = new ArrayList<>();
-        int[] hs = new int[101];
+        boolean[] hs = new boolean[101];
         for(int n : nums){
-            hs[n]++;
+            hs[n] = true;
         }
         for(int i = small; i <= large; i++){
-            if(hs[i] == 0)
+            if(!hs[i])
             l.add(i);
         }
 

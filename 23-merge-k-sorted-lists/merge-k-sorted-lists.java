@@ -9,24 +9,49 @@
  * }
  */
 class Solution {
-    public ListNode mergeKLists(ListNode[] lists) {
-     ArrayList<Integer> l=new ArrayList<>();
+    public ListNode merge2List(ListNode l1, ListNode l2){
+        ListNode dummy = new ListNode();
+        ListNode ans = dummy;
 
-     for(ListNode head:lists){
-        while(head!=null){
-            l.add(head.val);
-            head=head.next;
+        if(l1 == null && l2 == null){
+            return dummy.next;
         }
-     }
-     Collections.sort(l);
+        if(l1 == null){
+            return l2;
+        }
+        if(l2 == null){
+            return l1;
+        }
+        while(l1 != null && l2 != null){
+            if(l1.val < l2.val){
+                ans.next = new ListNode(l1.val);
+                l1 = l1.next;
+            }
+            else{
+                ans.next = new ListNode(l2.val);
+                l2 = l2.next;
+            }
+            ans = ans.next;
+        }
 
-     ListNode dummy=new ListNode(0);
-     ListNode tail=dummy;
+        while(l1 != null){
+            ans.next = new ListNode(l1.val);
+            ans = ans.next;
+            l1 = l1.next;
+        }
+         while(l2 != null){
+            ans.next = new ListNode(l2.val);
+            ans = ans.next;
+            l2 = l2.next;
+        }
 
-     for(int i:l){
-        tail.next=new ListNode(i);
-        tail=tail.next;
-     }
-     return dummy.next;
+        return dummy.next;
+    }
+    public ListNode mergeKLists(ListNode[] lists) {
+        ListNode result = null;
+        for(int i = 0; i < lists.length; i++){
+            result = merge2List(result,lists[i]);
+        }
+        return result;
     }
 }

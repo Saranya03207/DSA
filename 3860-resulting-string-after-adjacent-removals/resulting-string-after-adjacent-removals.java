@@ -1,26 +1,25 @@
 class Solution {
+    public static boolean d(char a,char b){
+        int diff = Math.abs(a-b);
+        return  diff == 1 || diff == 25;
+    }  
     public String resultingString(String s) {
         if(s.length()<=1){
             return s;
         }
-        Stack<Character> sk = new Stack<>();
-        sk.push(s.charAt(0));
-        for(int i = 1; i < s.length();i++){
-            char ippo = s.charAt(i);
-            if(!sk.isEmpty()){
-                char minna=sk.peek();
-                if(Math.abs(ippo-minna)==1 || Math.abs(ippo-minna)==25){
-                    sk.pop();
-                    continue;
-                }
-            }
-            sk.push(ippo);
-        }
+    
         StringBuilder sb = new StringBuilder();
-        while(!sk.isEmpty()){
-            sb.append(sk.pop());
+       
+        for(char ch : s.toCharArray()){
+            int len = sb.length();
+          
+
+            if(len>0 && d(sb.charAt(len-1),ch)){
+                sb.setLength(len-1);
+            }else{
+                sb.append(ch);
+            }
         }
-        sb.reverse();
         return sb.toString();
     }
 }

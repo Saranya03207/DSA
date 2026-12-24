@@ -25,6 +25,8 @@ class Solution {
                     ham[i-1]='F';
                     foodcnt++;
                     feedCnt++;
+                }else{
+                    return -1;
                 }
             }
             if(ham[i]=='F'){
@@ -33,6 +35,6 @@ class Solution {
                 lastSeen = false;
             }
         }
-        return (feedCnt==hamCnt)?foodcnt:-1;
+        return foodcnt;
     }
 }

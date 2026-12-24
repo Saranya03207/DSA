@@ -7,10 +7,12 @@ class Solution {
         }
         for(int i=0;i<operations.length;i++){
             if(hm.containsKey(operations[i][0])){
-                int idx = hm.get(operations[i][0]);
-                nums[idx]=operations[i][1];
-                hm.remove(operations[i][0]);
-                hm.put(operations[i][1],idx);
+                int oldEle = operations[i][0];
+                int idx = hm.get(oldEle);
+                int newEle = operations[i][1];
+                nums[idx]= newEle;
+                hm.remove(oldEle);
+                hm.put(newEle,idx);
             }
         }
         return nums;
